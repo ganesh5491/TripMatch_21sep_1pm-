@@ -1,0 +1,118 @@
+Build a responsive, production-ready full-stack website called **TripMatch**.  
+The website connects solo travelers, Gen Z explorers, and hobby-based adventurers based on shared destinations, dates, and travel interests.  
+Use **Next.js (Frontend) + Node.js/Express (Backend) + MySQL or MongoDB (Database)** with real integrations where possible.  
+
+---
+
+### 🔑 Core Requirements
+1. **Frontend**
+   - Framework: react.js (React, server-side rendering for SEO). 
+   - UI Library: Tailwind CSS + Framer Motion (animations).
+   - Map Integration: Google Maps API (for nearby travelers & trips).
+   - State Management: React Query / Redux Toolkit.
+   - Forms: React Hook Form + Zod validation.
+   - Store dummy fallback data in `/data/*.json` if API is unavailable.
+
+2. **Backend**
+   - Framework: Node.js + Express.js.
+   - REST API endpoints for:
+     - `/api/trips` → CRUD trips (create/edit/join).
+     - `/api/users` → user profile & verification.
+     - `/api/match` → AI-based recommendation system.
+     - `/api/chat` → WebSocket-powered real-time chat.
+   - Authentication: JWT + OAuth (Google/Facebook sign-in).
+   - Verification: Simple KYC API integration (Aadhaar/PAN/Passport upload).
+
+3. **Database**
+   - Use **MySQL** or **MongoDB**.
+   - Tables/Collections:
+     - `users` (id, name, bio, interests, verified, ratings).
+     - `trips` (id, destination, start_date, end_date, members).
+     - `matches` (user_id, matched_user_id, score).
+     - `chats` (chat_id, sender_id, receiver_id, message, timestamp).
+     - `albums` (trip_id, media_url, tagged_users).
+   - Fallback: JSON files (`/data/users.json`, `/data/trips.json`, etc.).
+
+4. **Realtime Integrations**
+   - **Chat**: WebSockets (Socket.IO) or Firebase Realtime DB.
+   - **Location & Maps**: Google Maps API (show travelers on map).
+   - **Push Notifications**: OneSignal or Firebase Cloud Messaging (new matches, trip updates).
+   - **File Storage**: Cloudinary / AWS S3 for profile pictures & trip albums.
+
+5. **Security**
+   - HTTPS + JWT for authentication.
+   - Role-based access (user, verified, admin).
+   - Rate limiting & input sanitization.
+   - Emergency "panic button" → Sends location to trusted contact via Twilio SMS API.
+
+---
+
+### 🧩 Website Pages
+1. 🏠 **Home**
+   - Hero search bar ("Explore Destination").
+   - Trending trips carousel (fetch from `/api/trips/trending`).
+   - Recommended travelers (AI match → `/api/match`).
+   - Featured memories & safety tips.
+
+2. 🌍 **Discover**
+   - Google Map with travelers nearby.
+   - Filters: gender, date range, interests.
+   - Click marker → Mini profile popup → Match/Chat.
+
+3. 🔍 **Match**
+   - Tinder-style swipe UI for travelers.
+   - Smart recommendations using AI (shared dates, destination, budget, interests).
+   - Match confirmation → direct chat.
+
+4. 💬 **Chat & Groups**
+   - Real-time WebSocket chat.
+   - Trip-specific chatrooms.
+   - Share itinerary, media, and location.
+
+5. 🎒 **My Trips**
+   - Create, edit, or join trips.
+   - Collaborative itinerary planner (Trello-style drag & drop).
+   - Trip albums stored in Cloudinary/AWS.
+
+6. 📈 **Profile**
+   - Profile picture, bio, travel stats.
+   - Badges & achievements.
+   - Ratings from co-travelers.
+   - Verification badge (blue tick).
+
+7. ⚙️ **Settings**
+   - Privacy & security preferences.
+   - Language selection (support Indian regional languages).
+   - Panic button & emergency contact setup.
+   - Account management.
+
+---
+
+### 💰 Monetization
+- Premium subscription (Stripe/PayPal integration).
+- Featured trip promotions.
+- Affiliate hotel/tour booking API (e.g., Booking.com, Hostelworld).
+- Safety add-ons (travel insurance tips, integration with PolicyBazaar API).
+
+---
+
+### 📌 Tech Stack
+- **Frontend**: Next.js + TailwindCSS + Framer Motion + React Query.
+- **Backend**: Node.js + Express.js.
+- **Database**: MySQL (via Sequelize) or MongoDB (via Mongoose).
+- **Auth**: NextAuth.js + JWT.
+- **Realtime**: Socket.IO for chat.
+- **Storage**: Cloudinary/AWS S3 for images/videos.
+- **Payments**: Stripe or Razorpay API.
+- **Maps/Location**: Google Maps API.
+- **Notifications**: Firebase Cloud Messaging.
+
+---
+
+### ✅ Deliverables
+- Responsive TripMatch website with **real integrations**.
+- All API routes functional with MySQL/MongoDB.
+- Realtime chat, map, and trip planner working.
+- JSON fallback (`/data/*.json`) if APIs not connected.
+- Secure authentication, role management, and verification system.
+
